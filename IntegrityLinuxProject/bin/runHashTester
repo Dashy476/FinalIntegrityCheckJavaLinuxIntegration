@@ -1,0 +1,7 @@
+#!/bin/bash
+#This makes a quick shortcut to run thejava hash tester
+
+CLASS_PATH="/usr/share/Cyber/bin"
+MAIN_CLASS="cyberPack.integrityCheckLinux"
+
+/usr/bin/java -cp "$CLASS_PATH" "$MAIN_CLASS"

@@ -1,0 +1,29 @@
+#This make file runs the integrityCheck.java file with the src/cyberpack directory using the linux jdk
+
+JAVAC = javac
+JAVA = java
+SRC_DIR = /root/Cyber_Source
+BIN_DIR = /usr/share/Cyber/bin
+MAIN_CLASS = cyberPack.integrityCheckLinux
+
+SRC_FILE = $(SRC_DIR)/integrityCheckLinux.java
+CLASS_FILE = $(BIN_DIR)/cyberPack/integrityCheckLinux.class
+
+all: $(CLASS_FILE)
+
+$(CLASS_FILE): $(SRC_FILE)
+	@mkdir -p $(BIN_DIR)/cyberPack
+	$(JAVAC) -d $(BIN_DIR) $<
+
+run: all
+	$(JAVA) -cp $(BIN_DIR) $(MAIN_CLASS)
+
+clean:
+	rm -rf $(BIN_DIR)
+
+compile:
+	javac /root/Cyber_Source/integrityCheckLinux.java -d bin/cyberPack
+
+.PHONY: all run clean
+
+
